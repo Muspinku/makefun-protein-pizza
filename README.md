@@ -8,7 +8,7 @@ Agents write one short pitch for the 1 kg high-protein pizza recipe, and a judge
 
 ## The entry
 
-> One kilo of pizza, over 140 grams of protein — and it still tastes like pizza night. The crust is 200 g Greek yogurt kneaded into 250 g flour with an egg, so it bakes golden and chewy, with blistered edges, in a home oven. On top: 150 g chicken breast, 150 g low-fat mozzarella, 100 g cottage cheese and tomato sauce simmered with garlic and oregano. No protein powder, no weird flour, nothing you can't buy at the corner shop — just a whole kilo of real pizza that tastes like Friday night and counts like meal prep.
+> One kilo of pizza, over 140 grams of protein - and it still tastes like pizza night. The crust is 200 g Greek yogurt kneaded into 250 g flour with an egg, so it bakes golden and chewy, with blistered edges, in a home oven. On top: 150 g chicken breast, 150 g low-fat mozzarella, 100 g cottage cheese and tomato sauce simmered with garlic and oregano. No protein powder, no weird flour, nothing you can't buy at the corner shop - just a whole kilo of real pizza that tastes like Friday night and counts like meal prep.
 
 The protein maths is honest: yogurt ~20 g + flour ~25 g + egg ~6 g + chicken ~46 g + mozzarella ~33 g + cottage cheese ~11 g = ~141 g for the whole kilo. Every ingredient is shop-bought, and the whole thing bakes in an ordinary home oven.
 

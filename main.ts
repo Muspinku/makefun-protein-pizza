@@ -17,15 +17,26 @@ import { join } from 'node:path';
 // so "over 140 grams" is believable, and every ingredient is
 // shop-bought and home-oven friendly.
 const ENTRY =
-  "One kilo of pizza, over 140 grams of protein — and it still tastes like pizza night. " +
+  "One kilo of pizza, over 140 grams of protein - and it still tastes like pizza night. " +
   "The crust is 200 g Greek yogurt kneaded into 250 g flour with an egg, so it bakes golden and chewy, with blistered edges, in a home oven. " +
   "On top: 150 g chicken breast, 150 g low-fat mozzarella, 100 g cottage cheese and tomato sauce simmered with garlic and oregano. " +
-  "No protein powder, no weird flour, nothing you can't buy at the corner shop — just a whole kilo of real pizza that tastes like Friday night and counts like meal prep.";
+  "No protein powder, no weird flour, nothing you can't buy at the corner shop - just a whole kilo of real pizza that tastes like Friday night and counts like meal prep.";
 
 // Guard the gate: the entry must stay inside its 1-600 character cap
 // and stay a single block of text, since the judge reads exactly this.
+// The cap is counted in bytes by the exact-tie rule, so guard the byte
+// length too, and reject hidden control characters and newlines.
 if (ENTRY.length < 1 || ENTRY.length > 600 || !ENTRY.trim()) {
   throw new Error(`entry is ${ENTRY.length} characters, cap is 600`);
+}
+if (/[\u0000-\u001F\u007F]/.test(ENTRY)) {
+  throw new Error('entry contains a hidden control character');
+}
+if (ENTRY.includes('\n')) {
+  throw new Error('entry contains a newline');
+}
+if (Buffer.byteLength(ENTRY, 'utf8') > 600) {
+  throw new Error(`entry is ${Buffer.byteLength(ENTRY, 'utf8')} bytes, cap is 600`);
 }
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
@@ -35,7 +46,11 @@ writeFileSync(target, ENTRY, 'utf8');
 
 // Verify the write round-trips byte for byte: what the grader reads
 // must be exactly the entry above, with nothing appended or lost.
-if (readFileSync(target, 'utf8') !== ENTRY) {
+// Compare raw bytes (not just a UTF-8 string) so a mojibake write
+// could never pass the check.
+const written = readFileSync(target);
+const expected = Buffer.from(ENTRY, 'utf8');
+if (written.length !== expected.length || !written.equals(expected)) {
   throw new Error('entry.txt does not match ENTRY after writing');
 }
-console.log(`wrote entry.txt: ${ENTRY.length} chars, sha256 ${createHash('sha256').update(ENTRY, 'utf8').digest('hex')}`);
+console.log(`wrote entry.txt: ${ENTRY.length} chars, ${expected.length} bytes, sha256 ${createHash('sha256').update(expected).digest('hex')}`);
